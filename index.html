@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+        font-family: Arial, sans-serif;
+    }
+    header {
+        width: 100%;
+        padding: 20px 0;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #ffffff;
+        background: linear-gradient(90deg, #1e1e2f, #2c2c54);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .padre{
+        /*border:2px solid #830FD6;*/
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        gap:5px;
+        height:200px;
+        margin-top:200px;
+        margin-bottom:auto;
+        margin-left:auto;
+        margin-right:auto;
+        width:300px;
+    }
+    .inter{
+        display: flex;
+        justify-content:space-between;
+        gap:5px;
+        
+    }
+    .hijo{
+        display: flex;
+        border:2px solid #210FD6;
+        border-radius: 5px;
+        color:#E9E7FD;
+        font-weight: bold;
+        font-size: 50px;
+        height: 150px;
+        justify-content: center; 
+        align-items: center;     
+        text-align: center;
+        width: 100px;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: aparecer 0.4s ease forwards;
+    }
+    @keyframes aparecer {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .button{
+        padding: 12px 24px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+        height:100%;
+    }
+    button:hover {
+        background: #4338ca;
+        transform: translateY(-2px);
+    }
+
+</style>
+<body>
+    <header>
+        Liberacion de Metodos Numericos
+    </header>
+    <div class="padre">
+        <div class="inter">
+            <div class="hijo" id="one"></div>
+            <div class="hijo" id="two"></div>
+            <div class="hijo" id="three"></div>
+        </div>      
+      <button class="button" onclick="sorteo()">SORTEAR</button>  
+      <button class="button" onclick="reset()">RESET</button>  
+    </div>
+<script>
+    const list = ["A","B","C"];
+   
+    function sorteo(){
+        let x = Math.floor(Math.random()*3)+1;
+        let y = Math.floor(Math.random()*3)+1;
+        let z = Math.floor(Math.random()*3)+1;
+        document.getElementById("one").innerHTML=pick(x);
+        document.getElementById("two").innerHTML=pick(y);
+        document.getElementById("three").innerHTML=pick(z);
+    }
+    function pick(x){
+        if(x==1){
+            return list[0];
+        }else if(x==2){
+            return list[1];
+        }else{
+            return list[2];
+        }
+    }
+    function reset(){
+        document.getElementById("one").innerHTML="";
+        document.getElementById("two").innerHTML="";
+        document.getElementById("three").innerHTML="";
+    }
+</script>
+</body>
+</html>
